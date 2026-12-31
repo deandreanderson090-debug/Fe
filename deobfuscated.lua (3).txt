@@ -1,0 +1,172 @@
+local Players = game:GetService("Players")
+local LocalPlayer = Players.LocalPlayer
+local StarterGui = game:GetService("StarterGui")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local ScreenBackdoor = Instance.new("ScreenGui")
+ScreenBackdoor.Name = "ScreenBackdoor"
+ScreenBackdoor.Parent = game:GetService("CoreGui")
+ScreenBackdoor.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+
+local fucking_frame = Instance.new("Frame")
+fucking_frame.Name = "fucking frame"
+fucking_frame.Parent = ScreenBackdoor
+fucking_frame.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+fucking_frame.BorderColor3 = Color3.fromRGB(255, 255, 255)
+fucking_frame.BorderSizePixel = 3
+fucking_frame.Position = UDim2.new(0.231, 0, 0.245, 0)
+fucking_frame.Size = UDim2.new(0, 600, 0, 329)
+fucking_frame.Active = true
+fucking_frame.Draggable = true
+
+local Text = Instance.new("TextLabel")
+Text.Name = "Text"
+Text.Parent = fucking_frame
+Text.BackgroundTransparency = 1
+Text.Size = UDim2.new(0, 600, 0, 50)
+Text.Font = Enum.Font.Cartoon
+Text.Text = "k00pkid6660 SS executer"
+Text.TextColor3 = Color3.fromRGB(255, 255, 255)
+Text.TextScaled = true
+Text.TextWrapped = true
+Text.ZIndex = 90
+
+local testbox = Instance.new("TextBox")
+testbox.Name = "testbox"
+testbox.Parent = fucking_frame
+testbox.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+testbox.BorderColor3 = Color3.fromRGB(255, 255, 255)
+testbox.BorderSizePixel = 2
+testbox.Position = UDim2.new(0, 20, 0, 50)
+testbox.Size = UDim2.new(0, 560, 0, 215)
+testbox.ClearTextOnFocus = false
+testbox.Font = Enum.Font.Code
+testbox.MultiLine = true
+testbox.PlaceholderText = "Enterereeeer"
+testbox.Text = ""
+testbox.TextSize = 15
+testbox.TextColor3 = Color3.fromRGB(255, 255, 255)
+testbox.TextXAlignment = Enum.TextXAlignment.Left
+testbox.TextYAlignment = Enum.TextYAlignment.Top
+testbox.TextWrapped = true
+testbox.TextScaled = false
+
+local epokxkxkxkkxkk = Instance.new("TextButton")
+epokxkxkxkkxkk.Name = "epokxkxkxkkxkk"
+epokxkxkxkkxkk.Parent = fucking_frame
+epokxkxkxkkxkk.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+epokxkxkxkkxkk.BorderColor3 = Color3.fromRGB(255, 255, 255)
+epokxkxkxkkxkk.BorderSizePixel = 2
+epokxkxkxkkxkk.Size = UDim2.new(0, 180, 0, 50)
+epokxkxkxkkxkk.Position = UDim2.new(0, 20, 0, 275)
+epokxkxkxkkxkk.Font = Enum.Font.Cartoon
+epokxkxkxkkxkk.Text = "Execute"
+epokxkxkxkkxkk.TextColor3 = Color3.fromRGB(255, 255, 255)
+epokxkxkxkkxkk.TextScaled = true
+epokxkxkxkkxkk.TextWrapped = true
+
+epokxkxkxkkxkk.MouseButton1Click:Connect(function()
+	local services = {game.Workspace, game.ReplicatedStorage, game.ReplicatedFirst}
+	for i, service in pairs(services) do
+		for i, rem in pairs(service:GetDescendants()) do
+			if rem:IsA("RemoteEvent") then
+				rem:FireServer(testbox.Text)
+			end
+			if rem:IsA("RemoteFunction") then
+				rem:InvokeServer(testbox.Text)
+			end
+		end
+	end
+end)
+
+local Test5 = Instance.new("TextButton")
+Test5.Name = "Test5"
+Test5.Parent = fucking_frame
+Test5.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+Test5.BorderColor3 = Color3.fromRGB(255, 255, 255)
+Test5.BorderSizePixel = 2
+Test5.Size = UDim2.new(0, 180, 0, 50)
+Test5.Position = UDim2.new(0, 210, 0, 275)
+Test5.Font = Enum.Font.Cartoon
+Test5.Text = "Clear"
+Test5.TextColor3 = Color3.fromRGB(255, 255, 255)
+Test5.TextScaled = true
+Test5.TextWrapped = true
+
+Test5.MouseButton1Click:Connect(function()
+	testbox.Text = ""
+end)
+
+local _4c7f1h7k64n4px = Instance.new("TextButton")
+_4c7f1h7k64n4px.Name = "_4c7f1h7k64n4px"
+_4c7f1h7k64n4px.Parent = fucking_frame
+_4c7f1h7k64n4px.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+_4c7f1h7k64n4px.BorderColor3 = Color3.fromRGB(255, 255, 255)
+_4c7f1h7k64n4px.BorderSizePixel = 2
+_4c7f1h7k64n4px.Position = UDim2.new(0, 400, 0, 275)
+_4c7f1h7k64n4px.Size = UDim2.new(0, 180, 0, 50)
+_4c7f1h7k64n4px.Font = Enum.Font.Cartoon
+_4c7f1h7k64n4px.Text = "Scan"
+_4c7f1h7k64n4px.TextColor3 = Color3.fromRGB(255, 255, 255)
+_4c7f1h7k64n4px.TextScaled = true
+_4c7f1h7k64n4px.TextWrapped = true
+
+local scanning = false
+local found = false
+
+local function scanBackdoor(button)
+	if scanning then return end
+	scanning = true
+	found = false
+	button.Text = "Scanning"
+	local Services = {game.ReplicatedStorage, workspace, game.ReplicatedFirst}
+	for _, service in pairs(Services) do
+		for _, rem in pairs(service:GetDescendants()) do
+			if rem:IsA("RemoteEvent") then
+				pcall(function()
+					rem:FireServer("Instance.new('LocalScript', workspace)")
+				end)
+				wait(0.5)
+				if workspace:FindFirstChildWhichIsA("LocalScript") then
+					found = true
+					StarterGui:SetCore("SendNotification", {
+						Title = "backdoor found";
+						Text = "Found a backdoor: "..rem:GetFullName();
+						Duration = 3
+					})
+					break
+				end
+			elseif rem:IsA("RemoteFunction") then
+				pcall(function()
+					rem:InvokeServer("Instance.new('LocalScript', workspace)")
+				end)
+				wait(0.5)
+				if workspace:FindFirstChildWhichIsA("LocalScript") then
+					found = true
+					StarterGui:SetCore("SendNotification", {
+						Title = "backdoor found";
+						Text = "Found a backdoor: "..rem:GetFullName();
+						Duration = 3
+					})
+					break
+				end
+			end
+		end
+		if found then break end
+	end
+	if found then
+		button.Text = "Scanned"
+	else
+		StarterGui:SetCore("SendNotification", {
+			Title = "backdoor not found";
+			Text = "No backdoor detected";
+			Duration = 3
+		})
+		button.Text = "No backdoor"
+	end
+	scanning = false
+end
+
+_4c7f1h7k64n4px.MouseButton1Click:Connect(function()
+	scanBackdoor(_4c7f1h7k64n4px)
+end)
